@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPPLY_NODE // OVERRIDE</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .terminal {
+            width: 100%;
+            max-width: 800px;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        input {
+            background-color: transparent;
+            color: #0f0;
+            border: none;
+            border-bottom: 1px solid #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            outline: none;
+            width: 250px;
+        }
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background-color: #0f0;
+            animation: blink 1s step-end infinite;
+            vertical-align: bottom;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <p>> INITIATING SUPPLY CHAIN OVERRIDE...</p>
+        <p>> CONNECTING TO SECURE NODE...</p>
+        <br>
+        <p>Most e-commerce players are getting bled dry by the matrix.</p>
+        <p>Question: What is the invisible tax extracting 30% of your profit right now, while adding ZERO value to your product?</p>
+        <br>
+        <p>> ENTER PASSWORD: <input type="text" id="answer" autocomplete="off" autofocus> <span class="cursor"></span></p>
+        <p id="feedback" style="color: #fff; margin-top: 20px;"></p>
+    </div>
+
+    <script>
+        document.getElementById('answer').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                let val = this.value.toLowerCase().trim();
+                // 密码库：包含英文和中文的“中间商/信息差”
+                if (val === 'middleman' || val === 'middlemen' || val === 'information gap' || val === 'broker' || val === '中间商' || val === '信息差') {
+                    document.getElementById('feedback').style.color = "#0f0";
+                    document.getElementById('feedback').innerHTML = "> ACCESS GRANTED. WELCOME TO THE SOURCE.";
+                    setTimeout(() => {
+                        // 记得把你专门做供应链生意的 Discord 邀请链接替换到这里！
+                        window.location.href = 'https://discord.com/'; 
+                    }, 2000);
+                } else {
+                    document.getElementById('feedback').style.color = "red";
+                    document.getElementById('feedback').innerHTML = "> ACCESS DENIED. YOU ARE STILL PAYING THE TAX.";
+                    this.value = '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
